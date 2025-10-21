@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보이지 않는 선 : 불평등의 은유들</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box;}
+  html, body {
+    height:100%;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    background-color:#000;
+    color:#fff;
+    scroll-behavior:smooth;
+  }
+  section {
+    position:relative;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+  }
+  section img {
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    top:0; left:0;
+    z-index:-1;
+    filter:brightness(0.5);
+    transition: transform 1.5s ease, filter 1.5s ease;
+  }
+  section.active img {
+    transform:scale(1.05);
+    filter:brightness(0.8);
+  }
+  .content {
+    max-width:800px;
+    padding:0 2rem;
+    animation:fadeIn 2s ease;
+  }
+  .content h2 {
+    font-size:2.5rem;
+    margin-bottom:1.2rem;
+    color:#f6c85f;
+    font-weight:600;
+  }
+  .content p {
+    font-size:1.15rem;
+    line-height:1.8;
+    color:#e0e0e0;
+  }
+  @keyframes fadeIn {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+  footer {
+    background:#000;
+    color:#999;
+    text-align:center;
+    padding:2rem 0;
+    font-size:0.9rem;
+  }
+</style>
+</head>
+
+<body>
+<section id="sec1">
+  <img src="images1.jpg">
+  <div class="content">
+    <h2>같은 출발선의 착각</h2>
+    <p>우리는 모두 같은 사회에서 출발한다.<br>
+    그러나 보이지 않는 선은 이미 우리를 나누고 있었다.</p>
+  </div>
+</section>
+<section id="sec2">
+  <img src="images2.jpg">
+  <div class="content">
+    <h2>불평등의 세 가지 은유</h2>
+    <p>이제, 불평등을 설명하는 세 가지 은유를 따라가 봅시다.<br>
+    ‘황금티켓’, ‘유리천장’, ‘경사진 계단’</p>
+  </div>
+</section>
+<section id="sec3">
+  <img src="images3.png">
+  <div class="content">
+    <h2>황금티켓 증후군</h2>
+    <p>누군가는 태어날 때부터 티켓을 쥐고,<br>
+    누군가는 평생 그 티켓을 찾지 못한다.<br><br>
+    ‘노력’보다 ‘티켓의 유무’가 인생의 방향을 결정한다.</p>
+  </div>
+</section>
+<section id="sec4">
+  <img src="images4.jpg">
+  <div class="content">
+    <h2>유리천장</h2>
+    <p>능력이 부족해서가 아니다.<br>
+    올라갈 수 없게 만들어진 구조 때문이다.<br><br>
+    보이지 않던 벽은 부딪히는 순간 반짝 드러난다.</p>
+  </div>
+</section>
+<section id="sec5">
+  <img src="images5.jpg">
+  <div class="content">
+    <h2>경사진 계단</h2>
+    <p>출발은 같지만, 도착까지의 거리는 다르다.<br>
+    경제력, 교육, 인맥이 계단의 각도를 결정한다.<br><br>
+    불평등은 개인의 선택이 아니라, 사회의 설계다.</p>
+  </div>
+</section>
+
+<section id="sec6">
+  <img src="images6.jpg">
+  <div class="content">
+    <h2>구조의 총합</h2>
+    <p>불평등은 하나의 장치가 아니라,<br>
+    서로 연결된 구조의 총합이다.<br><br>
+    황금티켓, 유리천장, 경사진 계단은 서로 얽혀 있다.</p>
+  </div>
+</section>
+<section id="sec7">
+  <img src="images7.jpg">
+  <div class="content">
+    <h2>질문과 사유 — 당신의 자리</h2>
+    <p>정말 공정한 경쟁이 가능할까?<br>
+    보이지 않는 구조를 바꾸려면 무엇부터 시작해야 할까?<br><br>
+    “당신은 지금 어떤 선 위에 서 있나요?”</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 보이지 않는 선 : 불평등의 은유들
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  window.addEventListener('scroll', () => {
+    let scrollPos = window.scrollY + window.innerHeight / 2;
+    sections.forEach(sec => {
+      if (scrollPos > sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+        sec.classList.add('active');
+      } else {
+        sec.classList.remove('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
